@@ -1,0 +1,7 @@
+# No third-party Python packages are required.
+# This project currently runs on Python 3.12+ standard library only.
+#
+# Create a virtual environment, then install (safe no-op):
+#   python3 -m venv .venv
+#   . .venv/bin/activate
+#   pip install -r requirements.txt

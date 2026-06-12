@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BTC Poly 5m 下单辅助</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">BTC / USD · POLY 5M MANUAL TRADING ASSISTANT</div>
+      <h1>BTC 5分钟涨跌辅助面板</h1>
+    </div>
+    <div class="top-actions">
+      <a id="openPolyTop" class="btn primary" target="_blank" rel="noreferrer">打开 Poly 下单页</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="left-pane card">
+      <div class="pane-head">
+        <div>
+          <h2>走势界面</h2>
+          <p>本地复刻 Poly 风格走势图：橙色价格线 + 虚线开盘目标线。下单仍在 Poly 页面手动完成。</p>
+        </div>
+        <a id="openPoly" class="btn primary" target="_blank" rel="noreferrer">新窗口打开 Poly</a>
+      </div>
+
+      <div class="chart-head">
+        <div class="coin-badge">₿</div>
+        <div>
+          <div class="market-title">比特币上涨或下跌5分钟</div>
+          <div class="market-sub" id="marketSub">数据源：Binance BTCUSDT</div>
+        </div>
+      </div>
+
+      <div class="big-prices labeled-prices">
+        <div class="price-box current">
+          <div class="price-label">当前价格</div>
+          <div class="price-value" id="chartCurrent">--</div>
+        </div>
+        <div class="price-box target">
+          <div class="price-label">基准价格</div>
+          <div class="price-value" id="chartTarget">--</div>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="priceChart"></canvas>
+        <div class="chart-loading" id="chartLoading">加载走势...</div>
+      </div>
+
+      <div class="chart-controls">
+        <button>过去</button><button class="good">▲</button><button class="bad">▼</button>
+        <button class="active" id="endedBtn">Ended: --</button>
+        <button id="slotA">--</button><button id="slotB">--</button><button id="slotC">--</button>
+        <button id="moreBtn">More⌄</button>
+      </div>
+
+      <div class="more-panel" id="morePanel" hidden>
+        <div class="more-grid">
+          <div><label>窗口开始</label><strong id="moreStart">--</strong></div>
+          <div><label>窗口结束</label><strong id="moreEnd">--</strong></div>
+          <div><label>锁定时间</label><strong id="moreLockedAt">--</strong></div>
+          <div><label>图表来源</label><strong id="moreSource">--</strong></div>
+        </div>
+      </div>
+
+      <section class="card compact history-card">
+        <div class="section-head">
+          <h2>过去30次结果</h2>
+          <span class="muted">预测 vs 实际</span>
+        </div>
+        <div id="historyEmpty" class="history-empty">暂无历史结果，等第一个完整5分钟窗口结束后显示。</div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </section>
+
+    <aside class="right-pane">
+      <section id="signalCard" class="signal card neutral">
+        <div class="signal-top">
+          <span class="pill" id="statusPill">加载中</span>
+          <span id="updatedAt" class="muted">--</span>
+        </div>
+        <div class="direction" id="direction">--</div>
+        <div class="action" id="action">等待数据</div>
+        <div class="scoreline">
+          <span>锁定评分 <b id="score">--</b></span>
+          <span>实时评分 <b id="liveScore">--</b></span>
+          <span>置信度 <b id="confidence">--</b></span>
+        </div>
+        <div class="lock-note" id="lockNote">每个5分钟窗口只锁定一个结论</div>
+      </section>
+
+      <section class="card window-card">
+        <h2>当前 Poly 窗口</h2>
+        <div class="window-label" id="windowLabel">--</div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <div class="metric-grid">
+          <div><label>开盘锚点</label><strong id="openPrice">--</strong></div>
+          <div><label>当前价</label><strong id="currentPrice">--</strong></div>
+          <div><label>差值</label><strong id="diff">--</strong></div>
+          <div><label>剩余</label><strong id="remain">--</strong></div>
+        </div>
+      </section>
+
+      <section class="card compact logic-card">
+        <h2>结论判断逻辑</h2>
+        <ol id="logicRules" class="logic-list"></ol>
+      </section>
+
+      <section class="card data-card">
+        <h2>当前数据来源</h2>
+        <div id="dataSource" class="source-text">--</div>
+      </section>
+
+      <section class="card">
+        <h2>关键位</h2>
+        <div class="metric-grid three">
+          <div><label>压力</label><strong id="resistance">--</strong></div>
+          <div><label>支撑</label><strong id="support">--</strong></div>
+          <div><label>开盘锚点</label><strong id="anchor">--</strong></div>
+        </div>
+      </section>
+
+      <section class="card compact">
+        <h2>指标 / 订单流</h2>
+        <pre id="indicators">--</pre>
+      </section>
+
+      <section class="card compact">
+        <h2>锁定结论依据</h2>
+        <ul id="reasons" class="reasons"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+
+# Local runtime state
+poly_signal_cache.json
+*.log
+
+# OS / editor noise
+.DS_Store
+.vscode/
+.idea/
